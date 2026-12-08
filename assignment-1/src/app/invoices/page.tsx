@@ -3,7 +3,7 @@
 import { useEffect, useState, useCallback } from 'react';
 import { InvoiceStore, CustomerStore, SubscriptionStore, PlanStore, seedIfEmpty } from '@/lib/store';
 import { formatDate, formatCurrency, generateId, isOverdue } from '@/lib/utils';
-import type { Invoice, InvoiceLineItem, Customer, Subscription, PricingPlan } from '@/lib/types';
+import type { Invoice, InvoiceLineItem, InvoiceStatus, Customer, Subscription, PricingPlan } from '@/lib/types';
 import Modal from '@/components/Modal';
 import Badge from '@/components/Badge';
 import { Plus, Search, Eye, FileText, Trash2 } from 'lucide-react';
@@ -30,7 +30,7 @@ export default function InvoicesPage() {
     dueDate: '',
     issuedDate: new Date().toISOString().slice(0, 10),
     notes: '',
-    status: 'draft' as const,
+    status: 'draft' as InvoiceStatus,
   });
 
   const load = useCallback(() => {
@@ -79,12 +79,12 @@ export default function InvoicesPage() {
     });
   }
 
-  function handleCreate() {
+  function handleCreate(targetStatus: InvoiceStatus = 'draft') {
     if (!form.customerId || form.lineItems.some(i => !i.description.trim())) return;
     InvoiceStore.create({
       customerId: form.customerId,
       subscriptionId: form.subscriptionId || undefined,
-      status: form.status,
+      status: targetStatus,
       lineItems: form.lineItems,
       subtotal,
       discountPercent: form.discountPercent,
@@ -124,12 +124,21 @@ export default function InvoicesPage() {
       {/* Quick Stats */}
       <div className="stat-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 24 }}>
         {[
-          { label: 'Draft', count: invoices.filter(i => i.status === 'draft').length, color: 'var(--text-secondary)' },
-          { label: 'Pending', count: invoices.filter(i => i.status === 'pending').length, color: 'var(--warning)' },
-          { label: 'Paid', count: invoices.filter(i => i.status === 'paid').length, color: 'var(--success)' },
-          { label: 'Overdue', count: invoices.filter(i => i.status === 'overdue').length, color: 'var(--danger)' },
+          { key: 'draft', label: 'Draft', count: invoices.filter(i => i.status === 'draft').length, color: 'var(--text-secondary)' },
+          { key: 'pending', label: 'Pending', count: invoices.filter(i => i.status === 'pending').length, color: 'var(--warning)' },
+          { key: 'paid', label: 'Paid', count: invoices.filter(i => i.status === 'paid').length, color: 'var(--success)' },
+          { key: 'overdue', label: 'Overdue', count: invoices.filter(i => i.status === 'overdue').length, color: 'var(--danger)' },
         ].map(s => (
-          <div key={s.label} className="stat-card">
+          <div
+            key={s.label}
+            className="stat-card"
+            onClick={() => setStatusFilter(prev => prev === s.key ? 'all' : s.key)}
+            style={{
+              cursor: 'pointer',
+              borderColor: statusFilter === s.key ? 'var(--accent)' : undefined,
+              boxShadow: statusFilter === s.key ? '0 0 0 2px var(--accent-muted)' : undefined,
+            }}
+          >
             <div className="stat-card-label">{s.label}</div>
             <div className="stat-card-value" style={{ color: s.color }}>{s.count}</div>
           </div>
@@ -218,10 +227,10 @@ export default function InvoicesPage() {
         footer={
           <>
             <button className="btn btn-secondary" onClick={() => setShowModal(false)}>Cancel</button>
-            <button className="btn btn-secondary" onClick={() => { setForm(f => ({ ...f, status: 'draft' })); setTimeout(handleCreate, 0); }}>
+            <button className="btn btn-secondary" onClick={() => handleCreate('draft')}>
               Save as Draft
             </button>
-            <button className="btn btn-primary" onClick={() => { setForm(f => ({ ...f, status: 'pending' as const })); setTimeout(handleCreate, 0); }}>
+            <button className="btn btn-primary" onClick={() => handleCreate('pending')}>
               Send Invoice
             </button>
           </>

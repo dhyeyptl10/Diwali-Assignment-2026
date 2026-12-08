@@ -19,14 +19,15 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload?.length) return null;
   return (
     <div style={{
-      background: 'var(--bg-elevated)',
-      border: '1px solid var(--border)',
+      background: '#ffffff',
+      border: '1px solid #e2e8f0',
       borderRadius: '10px',
       padding: '10px 14px',
+      boxShadow: '0 4px 12px rgba(15, 23, 42, 0.08)',
     }}>
-      <p style={{ color: 'var(--text-muted)', fontSize: 12, marginBottom: 4 }}>{label}</p>
+      <p style={{ color: '#64748b', fontSize: 12, marginBottom: 4 }}>{label}</p>
       {payload.map((p: any) => (
-        <p key={p.name} style={{ color: p.color || 'var(--accent-light)', fontWeight: 600, fontSize: 14 }}>
+        <p key={p.name} style={{ color: p.color || '#4f46e5', fontWeight: 600, fontSize: 14 }}>
           {p.name === 'revenue' ? formatCurrency(p.value) : p.value}
         </p>
       ))}
@@ -55,55 +56,61 @@ export default function DashboardPage() {
       label: 'Monthly Recurring Revenue',
       value: formatCurrency(stats.mrr),
       icon: TrendingUp,
-      color: '#7c3aed',
-      bg: 'rgba(124,58,237,0.12)',
+      color: '#4f46e5',
+      bg: 'rgba(79,70,229,0.1)',
       change: '+12.4%',
       changeDir: 'up',
+      href: '/subscriptions',
     },
     {
       label: 'Total Revenue',
       value: formatCurrency(stats.totalRevenue),
       icon: DollarSign,
-      color: '#22c55e',
-      bg: 'rgba(34,197,94,0.12)',
+      color: '#16a34a',
+      bg: 'rgba(22,163,74,0.1)',
       change: '+8.1%',
       changeDir: 'up',
+      href: '/payments',
     },
     {
       label: 'Active Subscriptions',
       value: stats.activeSubscriptions.toString(),
       icon: Zap,
-      color: '#3b82f6',
-      bg: 'rgba(59,130,246,0.12)',
+      color: '#2563eb',
+      bg: 'rgba(37,99,235,0.1)',
       change: '+3 this month',
       changeDir: 'up',
+      href: '/subscriptions',
     },
     {
       label: 'Total Customers',
       value: stats.totalCustomers.toString(),
       icon: Users,
-      color: '#a855f7',
-      bg: 'rgba(168,85,247,0.12)',
+      color: '#7c3aed',
+      bg: 'rgba(124,58,237,0.1)',
       change: 'All time',
       changeDir: 'neutral',
+      href: '/customers',
     },
     {
       label: 'Pending Invoices',
       value: stats.pendingInvoices.toString(),
       icon: FileText,
-      color: '#f59e0b',
-      bg: 'rgba(245,158,11,0.12)',
+      color: '#d97706',
+      bg: 'rgba(217,119,6,0.1)',
       change: 'Awaiting payment',
       changeDir: 'neutral',
+      href: '/invoices',
     },
     {
       label: 'Overdue Invoices',
       value: stats.overdueInvoices.toString(),
       icon: AlertTriangle,
-      color: '#ef4444',
-      bg: 'rgba(239,68,68,0.12)',
+      color: '#dc2626',
+      bg: 'rgba(220,38,38,0.1)',
       change: 'Requires action',
       changeDir: stats.overdueInvoices > 0 ? 'down' : 'neutral',
+      href: '/invoices',
     },
   ];
 
@@ -137,7 +144,7 @@ export default function DashboardPage() {
         {statCards.map((card) => {
           const Icon = card.icon;
           return (
-            <div key={card.label} className="stat-card">
+            <Link key={card.label} href={card.href} className="stat-card" style={{ textDecoration: 'none' }}>
               <div className="stat-card-header">
                 <span className="stat-card-label">{card.label}</span>
                 <div className="stat-card-icon" style={{ background: card.bg }}>
@@ -149,7 +156,7 @@ export default function DashboardPage() {
                 {card.changeDir === 'up' && <ArrowUpRight size={12} />}
                 {card.change}
               </div>
-            </div>
+            </Link>
           );
         })}
       </div>
@@ -168,15 +175,15 @@ export default function DashboardPage() {
             <AreaChart data={stats.monthlyRevenueTrend}>
               <defs>
                 <linearGradient id="revenueGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#7c3aed" stopOpacity={0.3} />
-                  <stop offset="95%" stopColor="#7c3aed" stopOpacity={0} />
+                  <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.22} />
+                  <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
                 </linearGradient>
               </defs>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="month" tick={{ fill: '#5a5a7a', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#5a5a7a', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v}`} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="month" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} tickFormatter={(v) => `$${v}`} />
               <Tooltip content={<CustomTooltip />} />
-              <Area type="monotone" dataKey="revenue" stroke="#a855f7" strokeWidth={2} fill="url(#revenueGrad)" />
+              <Area type="monotone" dataKey="revenue" stroke="#4f46e5" strokeWidth={2.5} fill="url(#revenueGrad)" />
             </AreaChart>
           </ResponsiveContainer>
         </div>
@@ -191,11 +198,11 @@ export default function DashboardPage() {
           </div>
           <ResponsiveContainer width="100%" height={220}>
             <BarChart data={stats.monthlyRevenueTrend}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="month" tick={{ fill: '#5a5a7a', fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis tick={{ fill: '#5a5a7a', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+              <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" vertical={false} />
+              <XAxis dataKey="month" tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis tick={{ fill: '#64748b', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
               <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="subscriptions" fill="#3b82f6" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="subscriptions" fill="#4f46e5" radius={[6, 6, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import Sidebar from "@/components/Sidebar";
-import TopBar from "@/components/TopBar";
+import AppShell from "@/components/AppShell";
 
 export const metadata: Metadata = {
   title: "BillingPro — Subscription & Billing Management",
@@ -16,7 +15,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" data-scroll-behavior="smooth">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -26,13 +25,7 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <div className="app-shell">
-          <Sidebar />
-          <div className="main-wrapper">
-            <TopBar />
-            <main className="main-content">{children}</main>
-          </div>
-        </div>
+        <AppShell>{children}</AppShell>
       </body>
     </html>
   );

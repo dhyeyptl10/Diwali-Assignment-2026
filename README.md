@@ -1,36 +1,81 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Diwali Assignment 2026
 
-## Getting Started
+This repository contains two full-featured Next.js web applications built by **Dhyey Patel** (`dhyeyptl10`).
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Repository Structure
+
+```text
+Diwali-Assignment-2026/
+├── assignment-1/       # BillingPro — SaaS Billing & Subscription Management Platform
+├── assignment-2/       # NovaCart — Myntra-Style Full-Stack E-Commerce Web App
+└── README.md           # Combined project overview & setup guide
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Assignment 1 — BillingPro (Billing & Subscription Management SaaS)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Folder:** [`assignment-1/`](./assignment-1)
 
-## Learn More
+A centralized SaaS billing, customer, subscription, invoice, and payment management dashboard featuring a clean light-mode UI and interactive analytics.
 
-To learn more about Next.js, take a look at the following resources:
+### Key Features
+- **Dashboard Analytics**: MRR, total collected revenue, active subscriptions, customer count, pending/overdue invoice alerts, and Recharts revenue & subscription growth charts.
+- **Customers Module**: Full CRUD customer management with detailed customer views (overview, subscriptions, invoices, and payment history tabs).
+- **Products & Pricing Plans**: Manage products and monthly, yearly, or one-time pricing tiers with feature lists.
+- **Subscriptions Lifecycle**: Create subscriptions, track renewal progress bars, pause, resume, cancel, or switch plans with an activity timeline.
+- **Invoices & Payments**: Line-item invoice builder with tax/discount calculation, downloadable invoice summary, payment recording, and live header notifications.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Tech Stack
+- **Framework**: Next.js 16 (App Router), React 19, TypeScript
+- **Charts & UI**: Recharts, Lucide React, Custom CSS Design System
+- **Persistence**: `localStorage` CRUD store with automatic demo seed data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Run Assignment 1 Locally
+```bash
+cd assignment-1
+npm install
+npm run dev
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Assignment 2 — NovaCart (Full-Stack E-Commerce Web App)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Folder:** [`assignment-2/`](./assignment-2)
+
+A full-stack, Myntra-inspired e-commerce platform with a public **Storefront** and a role-protected **Admin Panel**.
+
+### Key Features
+- **Storefront (User Side)**:
+  - Myntra-style editorial hero, category tiles, deals of the day, new arrivals, and product cards with rating pills and MRP discount badges.
+  - Server-side filtering, search, sorting, and pagination on `/products`, plus nested category routes (`/categories/electronics/mobile`).
+  - Persistent guest cart & wishlist using Zustand (`persist` middleware) with automatic database cart merge on login.
+  - Authenticated Cash on Delivery (COD) checkout with server-side stock & price validation, order tracking timeline, self-service cancellation, 7-day return requests, and verified-buyer reviews.
+- **Admin Panel (`/admin`)**:
+  - Distinct dark-slate Admin Console with real-time MongoDB aggregation stats and a `RevenueEntry` ledger (`SALE` on `DELIVERED`, `REFUND` on `RETURNED`) for Today, Yesterday, This Week, Last Week, and Net Total.
+  - Controlled order status workflow enforced by a single shared state machine (`src/lib/order-status.ts`) with automatic stock restoration on cancel/reject/return.
+  - Product CRUD with React Hook Form + Zod, soft-archive delete, and automatic storefront revalidation (`revalidatePath`).
+
+### Tech Stack
+- **Framework**: Next.js 16 (App Router), TypeScript, Tailwind CSS v4
+- **Database**: MongoDB with Mongoose
+- **Authentication**: Auth.js (NextAuth v5) — Credentials (bcrypt) + Google OAuth
+- **State & Forms**: Zustand (`persist`), React Hook Form, Zod, Server Actions, Route Handlers
+
+### Run Assignment 2 Locally
+```bash
+cd assignment-2
+npm install
+cp .env.example .env.local   # Configure MONGODB_URI, AUTH_SECRET, AUTH_URL
+npm run seed                 # Seeds 12 products + test Admin & Customer accounts
+npm run dev
+```
+
+### Assignment 2 Test Accounts (after `npm run seed`)
+- **Admin:** `admin@novacart.com` / `Admin@123` (`/admin`)
+- **Customer:** `user@novacart.com` / `User@123`
+
+For detailed architecture, order transition tables, and state-management notes, see [`assignment-2/README.md`](./assignment-2/README.md).

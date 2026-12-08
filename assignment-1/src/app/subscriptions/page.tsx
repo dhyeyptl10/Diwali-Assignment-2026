@@ -9,7 +9,7 @@ import { formatDate, formatCurrency } from '@/lib/utils';
 import type { Subscription, Customer, PricingPlan, Product } from '@/lib/types';
 import Modal from '@/components/Modal';
 import Badge from '@/components/Badge';
-import { Plus, Search, Eye, Zap } from 'lucide-react';
+import { Plus, Search, Eye, Zap, Pause, Play } from 'lucide-react';
 import Link from 'next/link';
 
 export default function SubscriptionsPage() {
@@ -99,12 +99,21 @@ export default function SubscriptionsPage() {
       {/* Quick Stats */}
       <div className="stat-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 24 }}>
         {[
-          { label: 'Active', value: stats.active, color: 'var(--success)', bg: 'var(--success-muted)' },
-          { label: 'Paused', value: stats.paused, color: 'var(--warning)', bg: 'var(--warning-muted)' },
-          { label: 'Cancelled', value: stats.cancelled, color: 'var(--danger)', bg: 'var(--danger-muted)' },
-          { label: 'Past Due', value: stats.past_due, color: '#ff6b6b', bg: 'rgba(239,68,68,0.15)' },
+          { key: 'active', label: 'Active', value: stats.active, color: 'var(--success)', bg: 'var(--success-muted)' },
+          { key: 'paused', label: 'Paused', value: stats.paused, color: 'var(--warning)', bg: 'var(--warning-muted)' },
+          { key: 'cancelled', label: 'Cancelled', value: stats.cancelled, color: 'var(--danger)', bg: 'var(--danger-muted)' },
+          { key: 'past_due', label: 'Past Due', value: stats.past_due, color: 'var(--danger)', bg: 'var(--danger-muted)' },
         ].map(s => (
-          <div key={s.label} className="stat-card">
+          <div
+            key={s.label}
+            className="stat-card"
+            onClick={() => setStatusFilter(prev => prev === s.key ? 'all' : s.key)}
+            style={{
+              cursor: 'pointer',
+              borderColor: statusFilter === s.key ? 'var(--accent)' : undefined,
+              boxShadow: statusFilter === s.key ? '0 0 0 2px var(--accent-muted)' : undefined,
+            }}
+          >
             <div className="stat-card-label">{s.label}</div>
             <div className="stat-card-value" style={{ color: s.color }}>{s.value}</div>
           </div>
@@ -178,9 +187,31 @@ export default function SubscriptionsPage() {
                       )}
                     </td>
                     <td>
-                      <Link href={`/subscriptions/${sub.id}`} className="btn btn-ghost btn-sm">
-                        <Eye size={13} /> View
-                      </Link>
+                      <div className="action-menu">
+                        {sub.status === 'active' && (
+                          <button
+                            className="btn btn-ghost btn-sm btn-icon"
+                            title="Pause subscription"
+                            onClick={() => { SubscriptionStore.pause(sub.id); load(); }}
+                            style={{ color: 'var(--warning)' }}
+                          >
+                            <Pause size={13} />
+                          </button>
+                        )}
+                        {sub.status === 'paused' && (
+                          <button
+                            className="btn btn-ghost btn-sm btn-icon"
+                            title="Resume subscription"
+                            onClick={() => { SubscriptionStore.resume(sub.id); load(); }}
+                            style={{ color: 'var(--success)' }}
+                          >
+                            <Play size={13} />
+                          </button>
+                        )}
+                        <Link href={`/subscriptions/${sub.id}`} className="btn btn-ghost btn-sm">
+                          <Eye size={13} /> View
+                        </Link>
+                      </div>
                     </td>
                   </tr>
                 );

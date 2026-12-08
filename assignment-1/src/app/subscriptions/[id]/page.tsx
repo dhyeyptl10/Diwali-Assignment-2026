@@ -170,7 +170,7 @@ export default function SubscriptionDetailPage() {
               <div className="timeline">
                 {[...sub.history].reverse().map((entry) => (
                   <div key={entry.id} className="timeline-item">
-                    <div className="timeline-dot">📋</div>
+                    <div className="timeline-dot" style={{ color: 'var(--accent)' }}><Clock size={14} /></div>
                     <div className="timeline-content">
                       <div className="timeline-action">{entry.action}</div>
                       {entry.note && (
