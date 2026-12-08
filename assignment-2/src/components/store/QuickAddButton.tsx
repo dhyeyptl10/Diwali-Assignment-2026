@@ -34,24 +34,24 @@ export default function QuickAddButton({ product }: { product: IProductDTO }) {
       type="button"
       onClick={handleQuickAdd}
       disabled={outOfStock}
-      aria-label={`Add ${product.name} to cart`}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all ${
+      aria-label={`Add ${product.name} to bag`}
+      className={`w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-md text-xs font-bold uppercase tracking-wider transition-all ${
         outOfStock
           ? "bg-slate-100 text-slate-400 cursor-not-allowed"
           : added
-          ? "bg-emerald-600 text-white shadow-sm"
-          : "bg-indigo-50 text-indigo-700 hover:bg-indigo-600 hover:text-white"
+          ? "bg-emerald-600 text-white"
+          : "bg-[#ff3f6c] text-white hover:bg-[#e6335d]"
       }`}
     >
       {added ? (
         <>
           <Check className="w-3.5 h-3.5" />
-          Added
+          Added to Bag
         </>
       ) : (
         <>
           <ShoppingBag className="w-3.5 h-3.5" />
-          {outOfStock ? "Sold Out" : "Add"}
+          {outOfStock ? "Out of Stock" : "Add to Bag"}
         </>
       )}
     </button>

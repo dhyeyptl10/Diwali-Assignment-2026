@@ -15,15 +15,15 @@ export default function NavbarSearch() {
   };
 
   return (
-    <form onSubmit={handleSubmit} className="hidden lg:flex items-center relative">
-      <Search className="w-4 h-4 text-slate-400 absolute left-3 pointer-events-none" />
+    <form onSubmit={handleSubmit} className="hidden lg:flex items-center relative flex-1 max-w-md">
+      <Search className="w-4 h-4 text-slate-400 absolute left-3.5 pointer-events-none" />
       <input
         type="search"
         value={query}
         onChange={(e) => setQuery(e.target.value)}
-        placeholder="Search products, brands..."
+        placeholder="Search for products, brands and more"
         aria-label="Search store"
-        className="w-56 xl:w-64 pl-9 pr-3 py-1.5 text-sm bg-slate-100/80 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/15 transition-all"
+        className="w-full pl-10 pr-4 py-2 text-xs sm:text-sm bg-slate-100 border border-transparent rounded-md text-slate-800 placeholder:text-slate-500 focus:bg-white focus:outline-none focus:border-slate-300 transition-all"
       />
     </form>
   );

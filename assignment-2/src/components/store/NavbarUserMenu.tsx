@@ -31,15 +31,15 @@ export default function NavbarUserMenu() {
       <div className="flex items-center gap-2">
         <Link
           href="/login"
-          className="px-3.5 py-2 text-sm font-medium text-slate-700 hover:text-indigo-600 rounded-lg hover:bg-slate-100 transition-colors"
+          className="px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-slate-700 hover:text-[#ff3f6c] border border-slate-200 rounded-md transition-colors"
         >
           Login
         </Link>
         <Link
           href="/register"
-          className="px-3.5 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg shadow-sm transition-colors"
+          className="hidden sm:inline-block px-3 py-1.5 text-xs font-bold uppercase tracking-wider text-white bg-[#ff3f6c] hover:bg-[#e6335d] rounded-md transition-colors"
         >
-          Register
+          Sign Up
         </Link>
       </div>
     );

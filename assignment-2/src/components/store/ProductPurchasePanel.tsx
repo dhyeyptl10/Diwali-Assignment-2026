@@ -59,10 +59,10 @@ export default function ProductPurchasePanel({ product }: { product: IProductDTO
                   key={variant}
                   type="button"
                   onClick={() => setSelectedVariant(variant)}
-                  className={`px-3.5 py-2 rounded-xl text-sm font-medium border transition-colors ${
+                  className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${
                     active
-                      ? "bg-indigo-50 border-indigo-600 text-indigo-700"
-                      : "bg-white border-slate-200 text-slate-700 hover:border-slate-300"
+                      ? "bg-rose-50 border-[#ff3f6c] text-[#ff3f6c]"
+                      : "bg-white border-slate-200 text-slate-700 hover:border-slate-400"
                   }`}
                 >
                   {variant}
@@ -111,12 +111,12 @@ export default function ProductPurchasePanel({ product }: { product: IProductDTO
           type="button"
           onClick={handleAddToCart}
           disabled={outOfStock}
-          className={`flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-semibold transition-all ${
+          className={`flex-1 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-md text-xs font-bold uppercase tracking-wider transition-all ${
             outOfStock
               ? "bg-slate-200 text-slate-500 cursor-not-allowed"
               : added
               ? "bg-emerald-600 text-white shadow-sm"
-              : "bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm"
+              : "bg-[#ff3f6c] hover:bg-[#e6335d] text-white shadow-sm"
           }`}
         >
           {outOfStock ? (

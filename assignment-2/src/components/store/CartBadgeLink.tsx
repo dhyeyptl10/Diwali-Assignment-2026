@@ -13,16 +13,18 @@ export default function CartBadgeLink() {
   return (
     <Link
       href="/cart"
-      className="relative inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-100 transition-colors"
-      aria-label="Shopping cart"
+      className="relative flex flex-col items-center justify-center px-2 py-1 text-slate-700 hover:text-[#ff3f6c] transition-colors"
+      aria-label="Shopping bag"
     >
-      <ShoppingBag className="w-5 h-5" />
-      <span className="hidden sm:inline">Cart</span>
-      {hasHydrated && count > 0 && (
-        <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold text-white bg-indigo-600 rounded-full">
-          {count}
-        </span>
-      )}
+      <div className="relative">
+        <ShoppingBag className="w-5 h-5" />
+        {hasHydrated && count > 0 && (
+          <span className="absolute -top-1.5 -right-2 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-[#ff3f6c] rounded-full">
+            {count}
+          </span>
+        )}
+      </div>
+      <span className="text-[10px] font-bold tracking-wide mt-0.5 hidden sm:block">Bag</span>
     </Link>
   );
 }

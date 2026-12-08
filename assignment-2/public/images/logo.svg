@@ -1,6 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" fill="none">
-  <rect width="40" height="40" rx="10" fill="#4F46E5" />
-  <path d="M11 13.5H14.2L16.8 23.5H27.5L29.8 16H15.5" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-  <circle cx="18" cy="27.5" r="1.8" fill="#FFFFFF" />
-  <circle cx="26.5" cy="27.5" r="1.8" fill="#FFFFFF" />
+  <defs>
+    <linearGradient id="myntraGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF3F6C" />
+      <stop offset="100%" stop-color="#FF7A45" />
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="10" fill="url(#myntraGrad)" />
+  <path d="M9.5 28V12L15.5 21L20 14L24.5 21L30.5 12V28" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
 </svg>

@@ -172,9 +172,9 @@ export default function CartPage() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 shadow-sm transition-colors"
+              className="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-md text-xs font-bold uppercase tracking-wider text-white bg-[#ff3f6c] hover:bg-[#e6335d] shadow-sm transition-colors"
             >
-              Proceed to Checkout
+              Place Order
               <ArrowRight className="w-4 h-4" />
             </button>
 

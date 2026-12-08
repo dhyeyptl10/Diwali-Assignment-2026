@@ -45,16 +45,16 @@ export default function ProductsSidebar({ categories, brands }: ProductsSidebarP
     <aside className="w-full lg:w-64 shrink-0 space-y-6">
       <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm">
         <div className="flex items-center justify-between mb-4 pb-3 border-b border-slate-100">
-          <div className="flex items-center gap-2 font-semibold text-slate-900 text-sm">
-            <SlidersHorizontal className="w-4 h-4 text-indigo-600" />
+          <div className="flex items-center gap-2 font-bold text-slate-900 text-xs uppercase tracking-wider">
+            <SlidersHorizontal className="w-4 h-4 text-[#ff3f6c]" />
             Filters
           </div>
           <Link
             href="/products"
-            className="inline-flex items-center gap-1 text-xs text-slate-500 hover:text-indigo-600"
+            className="inline-flex items-center gap-1 text-xs font-bold text-[#ff3f6c] hover:underline"
           >
             <RotateCcw className="w-3 h-3" />
-            Reset
+            CLEAR ALL
           </Link>
         </div>
 
