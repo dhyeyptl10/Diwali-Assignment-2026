@@ -1,0 +1,160 @@
+[
+  {
+    "name": "Apex Pro 5G Smartphone",
+    "description": "6.7-inch 120Hz AMOLED display, flagship octa-core processor, 50MP triple camera system, and all-day 5000mAh fast-charging battery.",
+    "price": 799,
+    "stock": 24,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "ApexTech",
+    "images": [
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["128GB / Obsidian", "256GB / Titanium", "512GB / Midnight"]
+  },
+  {
+    "name": "PixelWave Lite 5G",
+    "description": "Lightweight everyday 5G smartphone with clean OS, crisp OLED screen, and AI-enhanced night photography.",
+    "price": 449,
+    "stock": 35,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "PixelWave",
+    "images": [
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["128GB / Sage", "256GB / Charcoal"]
+  },
+  {
+    "name": "AeroBook Pro 14 Laptop",
+    "description": "Ultra-thin aluminum chassis, 14-inch Retina display, 16GB unified memory, 512GB NVMe SSD, and 18-hour battery life.",
+    "price": 1299,
+    "stock": 14,
+    "category": "electronics",
+    "subCategory": "laptop",
+    "brand": "AeroCompute",
+    "images": [
+      "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["16GB / 512GB Silver", "32GB / 1TB Space Gray"]
+  },
+  {
+    "name": "StudioBeat ANC Headphones",
+    "description": "Hybrid active noise cancellation, 40mm custom acoustic drivers, spatial audio, and 45 hours of wireless playback.",
+    "price": 249,
+    "stock": 42,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "StudioBeat",
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["Matte Black", "Warm Sand", "Deep Navy"]
+  },
+  {
+    "name": "SonicPod True Wireless Earbuds",
+    "description": "Pocket-sized charging case, IPX5 sweat resistance, adaptive transparency mode, and crystal-clear call microphones.",
+    "price": 129,
+    "stock": 4,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "StudioBeat",
+    "images": [
+      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["Pearl White", "Graphite"]
+  },
+  {
+    "name": "Strider Cloud Running Shoes",
+    "description": "Breathable engineered mesh upper with dual-density foam midsole for responsive daily road running and all-day comfort.",
+    "price": 139,
+    "stock": 30,
+    "category": "fashion",
+    "subCategory": "shoes",
+    "brand": "Strider",
+    "images": [
+      "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["US 8 / Crimson", "US 9 / Crimson", "US 10 / Onyx", "US 11 / Onyx"]
+  },
+  {
+    "name": "UrbanCourt Leather Sneakers",
+    "description": "Minimalist low-top court sneakers crafted from full-grain leather with cushioned OrthoLite insoles.",
+    "price": 115,
+    "stock": 22,
+    "category": "fashion",
+    "subCategory": "shoes",
+    "brand": "UrbanCourt",
+    "images": [
+      "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["US 8 / White", "US 9 / White", "US 10 / Gum Sole"]
+  },
+  {
+    "name": "Merino Everyday Overshirt",
+    "description": "Tailored midweight overshirt woven from ethically sourced merino wool blend for effortless layering.",
+    "price": 89,
+    "stock": 18,
+    "category": "fashion",
+    "subCategory": "apparel",
+    "brand": "NordicThread",
+    "images": [
+      "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["S / Olive", "M / Olive", "L / Charcoal", "XL / Navy"]
+  },
+  {
+    "name": "ChronoMinimalist Wristwatch",
+    "description": "Sapphire crystal glass, 316L brushed stainless steel case, Japanese quartz movement, and quick-release Italian leather strap.",
+    "price": 189,
+    "stock": 16,
+    "category": "accessories",
+    "subCategory": "watches",
+    "brand": "Vespera",
+    "images": [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["40mm / Tan Leather", "40mm / Milanese Mesh"]
+  },
+  {
+    "name": "Nomad Commuter Backpack 22L",
+    "description": "Water-resistant ballistic nylon backpack with padded 16-inch laptop sleeve, hidden passport pocket, and luggage pass-through.",
+    "price": 109,
+    "stock": 3,
+    "category": "accessories",
+    "subCategory": "bags",
+    "brand": "NomadGear",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["Slate Black", "Heather Gray"]
+  },
+  {
+    "name": "Aura Smart Desk Lamp",
+    "description": "Stepless dimming, adjustable color temperature (2700K–6500K), wireless Qi phone charging base, and glare-free aluminum arm.",
+    "price": 75,
+    "stock": 28,
+    "category": "home",
+    "subCategory": "lighting",
+    "brand": "LuminaHome",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["Anodized Silver", "Matte Black"]
+  },
+  {
+    "name": "Nordic Lounge Accent Chair",
+    "description": "Solid oak frame with plush bouclé upholstery, ergonomically contoured backrest for reading corners and modern studios.",
+    "price": 349,
+    "stock": 8,
+    "category": "home",
+    "subCategory": "furniture",
+    "brand": "NordicLiving",
+    "images": [
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?auto=format&fit=crop&w=800&q=80"
+    ],
+    "variants": ["Cream Bouclé", "Warm Terracotta"]
+  }
+]
